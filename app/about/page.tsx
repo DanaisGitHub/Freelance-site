@@ -48,7 +48,7 @@ export default function AboutPage() {
             <h1 className="text-4xl lg:text-5xl font-bold text-text-primary tracking-tight mb-2">
               Danai Zerai
             </h1>
-            <p className="text-xl text-text-secondary font-mono mb-4">
+            <p className="text-xl text-text-secondary font-normal tracking-wide mb-4">
               Backend Engineer · Solution Architect
             </p>
             <div className="flex items-center gap-2 text-text-secondary mb-4">
@@ -93,7 +93,7 @@ export default function AboutPage() {
               <div key={i} className="relative">
                 <div className="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-background border-2 border-accent"></div>
                 <h3 className="text-xl font-bold text-text-primary">{job.role}</h3>
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mt-1 mb-4 text-sm text-text-secondary font-mono">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mt-1 mb-4 text-sm text-text-secondary font-normal tracking-wide">
                   <span className="font-semibold text-accent">{job.company}</span>
                   <span>•</span>
                   <span>{job.period}</span>
@@ -118,7 +118,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {Object.entries(TECH_STACK).map(([category, techs]) => (
               <div key={category}>
-                <h3 className="text-sm font-mono text-text-secondary uppercase tracking-wider mb-4">
+                <h3 className="text-sm font-sans font-medium text-text-secondary uppercase tracking-wider mb-4">
                   {category}
                 </h3>
                 <div className="flex flex-wrap gap-2">

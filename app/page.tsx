@@ -28,7 +28,7 @@ export default async function Home() {
             <h1 className="text-5xl lg:text-6xl font-bold text-text-primary tracking-tight">
               Danai Zerai
             </h1>
-            <p className="text-xl text-text-secondary font-mono mt-4">
+            <p className="text-xl text-text-secondary font-normal tracking-wide mt-4">
               Backend Engineer · Solution Architect
             </p>
             <p className="text-text-secondary mt-4 text-lg max-w-xl leading-relaxed">
@@ -111,7 +111,7 @@ export default async function Home() {
             <p className="text-text-primary text-lg leading-relaxed mb-4">
               {BIO_PARAGRAPHS[0]}
             </p>
-            <p className="font-mono text-sm text-text-secondary mb-6">
+            <p className="font-normal tracking-wide text-sm text-text-secondary mb-6">
               First Class BSc Computer Science — University of Liverpool
             </p>
             <Link href="/about">

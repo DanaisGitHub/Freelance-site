@@ -24,8 +24,6 @@ export const metadata: Metadata = {
 }
 
 export default function ContactPage() {
-  const calendlyUrl = process.env.NEXT_PUBLIC_CALENDLY_URL || 'https://calendly.com/danai-zerai'
-
   return (
     <main className="flex flex-col min-h-screen py-24 px-6">
       <div className="max-w-5xl mx-auto w-full">
@@ -47,19 +45,6 @@ export default function ContactPage() {
           </section>
 
           <section className="space-y-10">
-            <div>
-              <SectionHeading className="mb-6">Book a Call</SectionHeading>
-              <div className="overflow-hidden rounded-lg border border-border">
-                <iframe
-                  src={calendlyUrl}
-                  width="100%"
-                  height="700"
-                  frameBorder="0"
-                  title="Book a call with Danai"
-                />
-              </div>
-            </div>
-
             <div>
               <SectionHeading className="mb-6">Direct Contact</SectionHeading>
               <ul className="space-y-4">

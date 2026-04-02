@@ -20,7 +20,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 w-full backdrop-blur-sm bg-background/80 border-b border-border">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          <Link href="/" className="font-mono font-bold text-lg text-text-primary hover:text-accent transition-colors">
+          <Link href="/" className="font-sans tracking-tight font-bold text-lg text-text-primary hover:text-accent transition-colors">
             Danai Zerai
           </Link>
 

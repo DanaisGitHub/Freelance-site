@@ -51,7 +51,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
 
         <header className="mb-12">
           <div className="flex items-center gap-3 mb-6">
-            <span className="text-xs font-mono px-2.5 py-1 rounded bg-surface border border-border text-text-secondary uppercase tracking-wider">
+            <span className="text-xs font-sans font-medium px-2.5 py-1 rounded bg-surface border border-border text-text-secondary uppercase tracking-wider">
               {project.type === 'architecture' ? 'Architecture' : 'Case Study'}
             </span>
             <span className="text-sm text-text-secondary">

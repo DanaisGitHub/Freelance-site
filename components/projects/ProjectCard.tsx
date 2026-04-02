@@ -12,7 +12,7 @@ export function ProjectCard({ project, className = "" }: { project: ProjectFront
       className={`block bg-surface border border-border rounded-lg p-6 hover:border-accent/50 transition-colors group ${className}`}
     >
       <div className="flex items-start justify-between mb-4">
-        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-background border border-border text-text-secondary uppercase tracking-wider">
+        <span className="text-[10px] font-sans font-medium px-2 py-0.5 rounded bg-background border border-border text-text-secondary uppercase tracking-wider">
           {project.type === 'architecture' ? 'Architecture' : 'Case Study'}
         </span>
       </div>
@@ -40,7 +40,7 @@ export function ProjectCard({ project, className = "" }: { project: ProjectFront
           <TechBadge key={tech} tech={tech} size="sm" />
         ))}
         {remainingTech > 0 && (
-          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-surface border border-border text-text-secondary">
+          <span className="text-[10px] font-sans uppercase tracking-wider px-1.5 py-0.5 rounded bg-surface border border-border text-text-secondary">
             +{remainingTech} more
           </span>
         )}
