@@ -1,0 +1,53 @@
+Task 6: Contact Page & API Route
+Date: 2026-04-02
+
+## Files Created
+- app/api/contact/route.ts — API route with Zod validation, honeypot, rate limiting, Resend email
+- components/contact/ContactForm.tsx — Client component with form state, loading/success/error states
+- app/contact/page.tsx — Server component with metadata, two-column layout, Calendly embed, direct links
+- .env.example — Updated with RESEND_API_KEY, NEXT_PUBLIC_CALENDLY_URL, CONTACT_EMAIL
+
+## Dependencies Installed
+- resend (email sending)
+- zod (schema validation)
+
+## Build Output
+npm run build — PASSED
+Route (app):
+  ○ /contact  (Static)
+  ƒ /api/contact  (Dynamic)
+No TypeScript errors. No build errors.
+
+## API Route Tests
+
+### Valid POST (no RESEND_API_KEY set — expected 500 from Resend):
+curl -s -X POST http://localhost:3000/api/contact \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Test","email":"test@example.com","message":"Hello this is a test message"}'
+Response body: {"error":"Failed to send message. Please try again."}
+HTTP status: 500
+(Expected — RESEND_API_KEY not set in .env.local; route logic works correctly, error caught and returned)
+
+### Missing/invalid fields (400):
+curl -s -X POST http://localhost:3000/api/contact \
+  -H "Content-Type: application/json" \
+  -d '{"name":"","email":"not-an-email","message":"short"}'
+Response body: {"error":"Name is required"}
+HTTP status: 400
+
+### Short message (400):
+curl -s -X POST http://localhost:3000/api/contact \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Test","email":"test@example.com","message":"short"}'
+Response body: {"error":"Message must be at least 10 characters"}
+HTTP status: 400
+
+## Features Implemented
+- Zod schema validation (name, email, message, honeypot)
+- In-memory rate limiter: 5 req/IP per 10 minutes
+- Honeypot field: silently succeeds if filled (anti-bot)
+- Resend email to Dan.Zerai22@gmail.com with replyTo set to sender
+- Contact form: loading/success/error states, form reset on success
+- Calendly iframe embed (NEXT_PUBLIC_CALENDLY_URL env var)
+- Direct contact links: email, LinkedIn, GitHub, location
+- generateMetadata on server component page

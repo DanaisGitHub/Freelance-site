@@ -1,0 +1,16 @@
+npx tsx --test lib/projects.test.ts
+- tests: 7
+- pass: 7
+- fail: 0
+
+npx tsx pipeline probe
+- slugs: 21d-product-backend,csv-import-data-processing-pipeline,client-systems-booking-platform,vimeo-video-platform,wm-reply-azure-serverless
+- projectCount: 5
+- csvMermaid: 5
+- vimeoMermaid: 8
+- csvTableWrapper: true
+
+npm run build
+- next build completed successfully
+- TypeScript check completed successfully
+- static generation finished without errors
