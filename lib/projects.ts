@@ -21,6 +21,17 @@ type AstNode = {
 }
 
 function rehypeMermaid() {
+  const mermaidLanguages = new Set([
+    'language-mermaid',
+    'language-flowchart',
+    'language-sequence',
+    'language-class',
+    'language-state',
+    'language-er',
+    'language-gantt',
+    'language-pie',
+  ])
+
   return (tree: AstNode) => {
     const visit = (node: AstNode) => {
       if (node.type === 'element' && node.tagName === 'pre') {
@@ -34,7 +45,7 @@ function rehypeMermaid() {
 
         if (
           code?.tagName === 'code' &&
-          classes.includes('language-mermaid')
+          classes.some((cls) => mermaidLanguages.has(cls))
         ) {
           node.tagName = 'div'
           node.properties = { className: ['mermaid'] }

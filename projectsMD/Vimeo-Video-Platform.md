@@ -1,13 +1,13 @@
 ---
-title: "Vimeo Video Platform Integration"
+title: "Vimeo Video Platform"
 slug: "vimeo-video-platform"
-description: "A low-latency backend integration layer mirroring Vimeo's folder tree into PostgreSQL, serving authorised content with Redis caching, Kafka-driven analytics, and HubSpot chat context."
-techStack: ["Go", "PostgreSQL", "Redis", "Kafka", "AWS", "Amazon MSK"]
+description: "Low-latency video library backend with folder sync, role-based access, analytics, and HubSpot chat context."
+techStack: ["Go", "AWS", "PostgreSQL", "Redis", "Cognito", "Kafka", "ECS Fargate"]
 platform: "AWS"
-date: "2024-10-01"
-featured: true
-type: "architecture"
-metrics: ["p95 ≤ 300ms", "No Vimeo calls on read path", "Kafka-driven analytics", "Role-based entitlements"]
+date: "2024-06-01"
+featured: false
+tags: ["API Integration", "Go", "AWS", "Event-Driven"]
+metrics: ["p95 <300ms", "10k+ users"]
 ---
 
 # Vimeo Video Platform - Solution Architecture
@@ -24,7 +24,7 @@ Build a low-latency backend integration layer that turns Vimeo into an in-app vi
 - Optional cache: `Redis`
 - Video source of truth: `Vimeo`
 - User authentication: `Google` / `Apple`
-- Target backend latency for library/detail endpoints: p95 ≤ 300ms
+- Target backend latency for library/detail endpoints: $p95 \le 300\text{ms}$
 - No reliance on front-end caching
 - Vimeo folder tree can change at any time
 - Users can only see videos permitted by role/profile

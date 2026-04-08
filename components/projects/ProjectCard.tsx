@@ -5,16 +5,22 @@ import { TechBadge } from '@/components/ui/TechBadge'
 export function ProjectCard({ project, className = "" }: { project: ProjectFrontmatter, className?: string }) {
   const displayTech = project.techStack.slice(0, 4)
   const remainingTech = project.techStack.length - 4
+  const displayTags = project.tags.slice(0, 3)
 
   return (
     <Link 
       href={`/projects/${project.slug}`}
-      className={`block bg-surface border border-border rounded-lg p-6 hover:border-accent/50 transition-colors group ${className}`}
+      className={`block bg-surface border border-border rounded-lg p-6 hover:border-accent/50 hover:shadow-accent-sm transition-all group ${className}`}
     >
-      <div className="flex items-start justify-between mb-4">
-        <span className="text-[10px] font-sans font-medium px-2 py-0.5 rounded bg-background border border-border text-text-secondary uppercase tracking-wider">
-          {project.type === 'architecture' ? 'Architecture' : 'Case Study'}
-        </span>
+      <div className="flex flex-wrap gap-2 mb-4">
+        {displayTags.map((tag) => (
+          <span 
+            key={tag} 
+            className="text-[10px] font-sans font-medium px-2 py-0.5 rounded bg-accent/10 border border-accent/30 text-accent uppercase tracking-wider"
+          >
+            {tag}
+          </span>
+        ))}
       </div>
       
       <h3 className="text-lg font-semibold text-text-primary group-hover:text-accent transition-colors">

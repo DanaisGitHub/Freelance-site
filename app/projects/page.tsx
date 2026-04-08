@@ -5,14 +5,11 @@ import { SectionHeading } from '@/components/ui/SectionHeading'
 
 export const metadata: Metadata = {
   title: 'Projects',
-  description: 'Architecture docs and case studies from real production work.',
+  description: 'Production-ready backend systems with AI integration, cloud deployment, and scalable architecture.',
 }
 
 export default async function ProjectsPage() {
   const projects = await getAllProjects()
-  
-  const caseStudies = projects.filter(p => p.type === 'case-study')
-  const architectureDocs = projects.filter(p => p.type === 'architecture')
 
   return (
     <main className="flex flex-col min-h-screen py-24 px-6">
@@ -22,29 +19,17 @@ export default async function ProjectsPage() {
             Projects
           </h1>
           <p className="text-xl text-text-secondary max-w-2xl">
-            Architecture docs and case studies from real production work.
+            Production-ready backend systems with AI integration, cloud deployment, and scalable architecture.
           </p>
         </div>
 
-        {caseStudies.length > 0 && (
-          <section className="mb-20">
-            <div className="flex items-center gap-4 mb-8">
-              <SectionHeading>Case Studies</SectionHeading>
-              <div className="h-px bg-border flex-1"></div>
-            </div>
-            <ProjectGrid projects={caseStudies} />
-          </section>
-        )}
-
-        {architectureDocs.length > 0 && (
-          <section>
-            <div className="flex items-center gap-4 mb-8">
-              <SectionHeading>Architecture Docs</SectionHeading>
-              <div className="h-px bg-border flex-1"></div>
-            </div>
-            <ProjectGrid projects={architectureDocs} />
-          </section>
-        )}
+        <section>
+          <div className="flex items-center gap-4 mb-8">
+            <SectionHeading>All Work</SectionHeading>
+            <div className="h-px bg-border flex-1"></div>
+          </div>
+          <ProjectGrid projects={projects} />
+        </section>
       </div>
     </main>
   )

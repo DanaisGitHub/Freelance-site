@@ -4,6 +4,10 @@ import { useEffect } from 'react'
 
 export default function MermaidRenderer() {
   useEffect(() => {
+    let cancelled = false
+    let observer: MutationObserver | null = null
+    let timeoutId: number | undefined
+
     const initMermaid = async () => {
       const mermaid = (await import('mermaid')).default
 
@@ -12,11 +16,12 @@ export default function MermaidRenderer() {
         theme: 'dark',
         darkMode: true,
         themeVariables: {
-          background: '#141414',
-          primaryColor: '#3b82f6',
-          primaryTextColor: '#ededed',
-          primaryBorderColor: '#262626',
-          lineColor: '#a1a1a1',
+          background: '#0d1117',
+          primaryColor: '#00ff88',
+          primaryTextColor: '#e6edf3',
+          primaryBorderColor: '#1e2633',
+          lineColor: '#8b949e',
+          textColor: '#e6edf3',
           fontFamily: 'Inter, sans-serif',
           fontSize: '14px',
         },
@@ -24,10 +29,37 @@ export default function MermaidRenderer() {
         sequence: { actorMargin: 50 },
       })
 
-      await mermaid.run({ querySelector: '.mermaid' })
+      const renderMermaid = async () => {
+        if (cancelled) return
+
+        const elements = document.querySelectorAll('.mermaid')
+        if (!elements.length) return
+
+        await mermaid.run({ querySelector: '.mermaid' })
+      }
+
+      await renderMermaid()
+
+      observer = new MutationObserver(() => {
+        if (timeoutId) window.clearTimeout(timeoutId)
+        timeoutId = window.setTimeout(() => {
+          void renderMermaid()
+        }, 50)
+      })
+
+      observer.observe(document.body, {
+        childList: true,
+        subtree: true,
+      })
     }
 
-    initMermaid()
+    void initMermaid()
+
+    return () => {
+      cancelled = true
+      observer?.disconnect()
+      if (timeoutId) window.clearTimeout(timeoutId)
+    }
   }, [])
 
   return null

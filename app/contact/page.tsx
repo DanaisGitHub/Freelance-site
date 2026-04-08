@@ -1,7 +1,6 @@
 import { Metadata } from 'next'
 import { Mail, MapPin } from 'lucide-react'
 import { SectionHeading } from '@/components/ui/SectionHeading'
-import ContactForm from '@/components/contact/ContactForm'
 
 const GithubIcon = ({ size = 20 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -20,7 +19,7 @@ const LinkedinIcon = ({ size = 20 }: { size?: number }) => (
 
 export const metadata: Metadata = {
   title: 'Contact',
-  description: 'Get in touch with Danai Zerai — backend engineer based in Manchester, UK. Available for contracts and freelance projects.',
+  description: 'Get in touch with Danai Zerai — Go backend engineer based in Manchester, UK. Available for contracts and freelance projects.',
 }
 
 export default function ContactPage() {
@@ -37,65 +36,55 @@ export default function ContactPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+        <section>
+          <SectionHeading className="mb-6">Direct Contact</SectionHeading>
+          <ul className="space-y-4">
+            <li>
+              <a
+                href="mailto:Dan.Zerai22@gmail.com"
+                className="flex items-center gap-3 text-text-secondary hover:text-accent transition-colors group"
+              >
+                <span className="flex items-center justify-center w-10 h-10 rounded-lg bg-surface border border-border group-hover:border-accent/50 transition-colors">
+                  <Mail size={18} />
+                </span>
+                <span>Dan.Zerai22@gmail.com</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://linkedin.com/in/danai-zerai"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 text-text-secondary hover:text-accent transition-colors group"
+              >
+                <span className="flex items-center justify-center w-10 h-10 rounded-lg bg-surface border border-border group-hover:border-accent/50 transition-colors">
+                  <LinkedinIcon size={18} />
+                </span>
+                <span>linkedin.com/in/danai-zerai</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://github.com/danai-zerai"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 text-text-secondary hover:text-accent transition-colors group"
+              >
+                <span className="flex items-center justify-center w-10 h-10 rounded-lg bg-surface border border-border group-hover:border-accent/50 transition-colors">
+                  <GithubIcon size={18} />
+                </span>
+                <span>github.com/danai-zerai</span>
+              </a>
+            </li>
+            <li className="flex items-center gap-3 text-text-secondary">
+              <span className="flex items-center justify-center w-10 h-10 rounded-lg bg-surface border border-border">
+                <MapPin size={18} />
+              </span>
+              <span>Manchester, UK</span>
+            </li>
+          </ul>
+        </section>
 
-          <section>
-            <SectionHeading className="mb-8">Send a Message</SectionHeading>
-            <ContactForm />
-          </section>
-
-          <section className="space-y-10">
-            <div>
-              <SectionHeading className="mb-6">Direct Contact</SectionHeading>
-              <ul className="space-y-4">
-                <li>
-                  <a
-                    href="mailto:Dan.Zerai22@gmail.com"
-                    className="flex items-center gap-3 text-text-secondary hover:text-accent transition-colors group"
-                  >
-                    <span className="flex items-center justify-center w-10 h-10 rounded-lg bg-surface border border-border group-hover:border-accent/50 transition-colors">
-                      <Mail size={18} />
-                    </span>
-                    <span>Dan.Zerai22@gmail.com</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://linkedin.com/in/danai-zerai"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-3 text-text-secondary hover:text-accent transition-colors group"
-                  >
-                    <span className="flex items-center justify-center w-10 h-10 rounded-lg bg-surface border border-border group-hover:border-accent/50 transition-colors">
-                      <LinkedinIcon size={18} />
-                    </span>
-                    <span>linkedin.com/in/danai-zerai</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://github.com/danai-zerai"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-3 text-text-secondary hover:text-accent transition-colors group"
-                  >
-                    <span className="flex items-center justify-center w-10 h-10 rounded-lg bg-surface border border-border group-hover:border-accent/50 transition-colors">
-                      <GithubIcon size={18} />
-                    </span>
-                    <span>github.com/danai-zerai</span>
-                  </a>
-                </li>
-                <li className="flex items-center gap-3 text-text-secondary">
-                  <span className="flex items-center justify-center w-10 h-10 rounded-lg bg-surface border border-border">
-                    <MapPin size={18} />
-                  </span>
-                  <span>Manchester, UK</span>
-                </li>
-              </ul>
-            </div>
-          </section>
-
-        </div>
       </div>
     </main>
   )

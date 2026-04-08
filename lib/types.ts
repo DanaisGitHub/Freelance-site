@@ -6,7 +6,7 @@ export interface ProjectFrontmatter {
   platform: string
   date: string
   featured: boolean
-  type: 'architecture' | 'case-study'
+  tags: string[]
   metrics?: string[]
   heroImage?: string
   github?: string

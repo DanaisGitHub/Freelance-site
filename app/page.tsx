@@ -7,11 +7,11 @@ import { getFeaturedProjects } from '@/lib/projects'
 import { Zap, GitBranch, Cloud, Link as LinkIcon, TrendingUp } from 'lucide-react'
 
 const SERVICES = [
-  { icon: Zap, title: 'Backend API Development', desc: 'High-performance REST APIs in Go and C#/.NET, handling 35k+ requests/day with sub-300ms latency.' },
-  { icon: GitBranch, title: 'System Architecture', desc: 'Solution design for complex data pipelines, event-driven systems, and async processing at scale.' },
-  { icon: Cloud, title: 'Cloud & Azure Solutions', desc: 'Serverless functions, Service Bus, Redis caching, and Application Insights observability on Azure and AWS.' },
-  { icon: LinkIcon, title: 'API Integration', desc: 'Third-party integrations (HubSpot, Vimeo, Gmail API) with OAuth2, webhooks, and resilient retry logic.' },
-  { icon: TrendingUp, title: 'Performance Engineering', desc: 'Latency reduction (p95 1200ms→280ms), caching strategies, query optimisation, and cost savings.' },
+  { icon: Zap, title: 'Go Backend Development', desc: 'High-performance REST/gRPC APIs in Go, handling 35k+ requests/day with sub-300ms latency.' },
+  { icon: GitBranch, title: 'AI Integration', desc: 'Production-ready LLM integrations — RAG, extraction, workflow automation with grounded responses and citations.' },
+  { icon: Cloud, title: 'Cloud & Infrastructure', desc: 'AWS/Azure deployment with ECS Fargate, serverless functions, observability, and scalable architecture.' },
+  { icon: LinkIcon, title: 'Data Pipelines', desc: 'Async document processing, event-driven workflows, SQS/Kafka with retry logic and dead-letter handling.' },
+  { icon: TrendingUp, title: 'Performance Engineering', desc: 'Latency reduction (p95 1200ms→280ms), Redis caching, query optimisation, and cost savings.' },
 ]
 
 export default async function Home() {
@@ -29,10 +29,10 @@ export default async function Home() {
               Danai Zerai
             </h1>
             <p className="text-xl text-text-secondary font-normal tracking-wide mt-4">
-              Backend Engineer · Solution Architect
+              Go Backend Engineer · AI Integration · Cloud
             </p>
             <p className="text-text-secondary mt-4 text-lg max-w-xl leading-relaxed">
-              I build high-performance backend systems that scale. From greenfield APIs to complex distributed architectures — in Go and C#/.NET.
+              I build production-ready Go backends that integrate AI into real products and workflows, with cloud deployment, observability, and scalable architecture.
             </p>
             <div className="flex flex-wrap gap-4 mt-8">
               <Link href="/projects">

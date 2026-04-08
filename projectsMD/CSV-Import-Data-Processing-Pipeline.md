@@ -1,13 +1,13 @@
 ---
 title: "CSV Import & Data Processing Pipeline"
 slug: "csv-import-data-processing-pipeline"
-description: "A resilient async CSV import platform processing large files in chunks with row-level validation, staging, and full auditability — never parsing the full file in the request path."
-techStack: ["C#", "ASP.NET Core", "Azure", "Azure SQL", "Azure Service Bus", "Blob Storage", "Redis"]
+description: "Resilient CSV import platform with async chunk processing, row-level error reporting, and audit replay."
+techStack: ["C#", "ASP.NET Core", "Azure", "Azure SQL", "Azure Blob Storage", "Azure Service Bus", "Azure Functions"]
 platform: "Azure"
-date: "2024-11-01"
-featured: true
-type: "architecture"
-metrics: ["Async chunked processing", "Row-level error reporting", "Full audit trail", "Replay & DLQ support"]
+date: "2024-09-01"
+featured: false
+tags: ["Data Pipeline", "Azure", ".NET"]
+metrics: ["£5k quarterly savings", "200 users"]
 ---
 
 # CSV Import & Data Processing Pipeline - Solution Architecture
@@ -15,8 +15,6 @@ metrics: ["Async chunked processing", "Row-level error reporting", "Full audit t
 ## Mission
 
 Build a resilient CSV import and data processing platform that allows users to upload large CSV files, validates and transforms them asynchronously, applies valid records into the system safely, surfaces row-level errors clearly, and provides progress, auditability, and replay tools without ever processing the full file in the synchronous request path.
-
-![CSV Pipeline Architecture Overview](/images/projects/test-placeholder.png)
 
 ## Constraints
 

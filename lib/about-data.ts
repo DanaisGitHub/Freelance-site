@@ -1,5 +1,5 @@
 export const BIO_PARAGRAPHS = [
-  "I'm a backend engineer based in Manchester, UK with a First Class BSc in Computer Science from the University of Liverpool. I specialise in building high-performance backend systems — from greenfield APIs to complex distributed architectures — primarily in Go and C#/.NET.",
+  "I build production-ready Go backends that integrate AI into real products and workflows, with cloud deployment, observability, and scalable architecture.",
   "Most recently, I worked at WM Reply, a Microsoft Partner consultancy, where I built serverless Azure solutions, AI-driven automation tools, and enterprise data-processing pipelines for clients including ASOS. Before that, I owned the full backend of a product at 21D — scaling it from zero to 10,000+ users in weeks, migrating from Go on AWS to C#/.NET on Azure with zero downtime, and maintaining 99.9% uptime.",
   "I'm available for backend contracts and freelance projects. If you need a backend that's fast, reliable, and built to scale — let's talk."
 ]
